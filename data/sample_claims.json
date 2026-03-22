@@ -1,0 +1,469 @@
+[
+  {
+    "id": "claim_001",
+    "claim": "India has the largest population in the world",
+    "normalized": "india largest population world",
+    "label": "TRUE",
+    "confidence": 0.98,
+    "source": "United Nations World Population Report 2023",
+    "explanation": "As of 2023, India surpassed China to become the world's most populous country with over 1.4 billion people.",
+    "tags": [
+      "population",
+      "india",
+      "demographics"
+    ]
+  },
+  {
+    "id": "claim_002",
+    "claim": "COVID-19 vaccine causes autism in children",
+    "normalized": "covid vaccine causes autism children",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "WHO, CDC, Lancet Medical Journal",
+    "explanation": "Extensive scientific research has found no link between any vaccine, including COVID-19 vaccines, and autism.",
+    "tags": [
+      "vaccine",
+      "covid",
+      "health",
+      "misinformation"
+    ]
+  },
+  {
+    "id": "claim_003",
+    "claim": "5G towers spread coronavirus",
+    "normalized": "5g towers spread coronavirus",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "WHO, ICNIRP",
+    "explanation": "Viruses cannot travel on radio waves. COVID-19 spreads through respiratory droplets. Many countries without 5G also had outbreaks.",
+    "tags": [
+      "5g",
+      "covid",
+      "conspiracy",
+      "misinformation"
+    ]
+  },
+  {
+    "id": "claim_004",
+    "claim": "The Great Wall of China is visible from space",
+    "normalized": "great wall china visible space",
+    "label": "FALSE",
+    "confidence": 0.95,
+    "source": "NASA, Chinese astronaut Yang Liwei",
+    "explanation": "The Great Wall is too narrow to be seen from space with the naked eye. Even Chinese astronaut Yang Liwei confirmed he could not see it.",
+    "tags": [
+      "great wall",
+      "china",
+      "space",
+      "myth"
+    ]
+  },
+  {
+    "id": "claim_005",
+    "claim": "Drinking bleach can cure COVID-19",
+    "normalized": "drinking bleach cure covid",
+    "label": "FALSE",
+    "confidence": 1.0,
+    "source": "CDC, WHO, FDA",
+    "explanation": "Drinking bleach is extremely dangerous and can cause death. No health authority endorses this. It does not cure any disease.",
+    "tags": [
+      "bleach",
+      "covid",
+      "health",
+      "dangerous misinformation"
+    ]
+  },
+  {
+    "id": "claim_006",
+    "claim": "Earth is flat",
+    "normalized": "earth flat",
+    "label": "FALSE",
+    "confidence": 1.0,
+    "source": "NASA, ESA, Every major scientific institution",
+    "explanation": "The Earth is an oblate spheroid. This has been confirmed by satellite imagery, physics, circumnavigation, and space exploration.",
+    "tags": [
+      "earth",
+      "flat earth",
+      "science",
+      "conspiracy"
+    ]
+  },
+  {
+    "id": "claim_006b",
+    "claim": "The Earth is flat and space agencies are lying",
+    "normalized": "earth flat space agencies lying hiding truth",
+    "label": "FALSE",
+    "confidence": 1.0,
+    "source": "NASA, ESA, Every major scientific institution",
+    "explanation": "The Earth is an oblate spheroid confirmed by satellite imagery, physics, circumnavigation, and independent space agencies across dozens of countries.",
+    "tags": [
+      "earth",
+      "flat earth",
+      "science",
+      "conspiracy"
+    ]
+  },
+  {
+    "id": "claim_007",
+    "claim": "Onions can absorb viruses and protect from flu",
+    "normalized": "onions absorb viruses protect flu",
+    "label": "FALSE",
+    "confidence": 0.97,
+    "source": "National Onion Association, CDC",
+    "explanation": "There is no scientific evidence that onions absorb viruses or bacteria from the air. This is a folk myth with no basis in science.",
+    "tags": [
+      "onion",
+      "flu",
+      "health",
+      "myth"
+    ]
+  },
+  {
+    "id": "claim_008",
+    "claim": "India achieved independence on 15 August 1947",
+    "normalized": "india independence 15 august 1947",
+    "label": "TRUE",
+    "confidence": 1.0,
+    "source": "Indian Independence Act 1947, British Parliament",
+    "explanation": "India formally gained independence from British rule on 15 August 1947 when the Indian Independence Act came into force.",
+    "tags": [
+      "india",
+      "independence",
+      "history"
+    ]
+  },
+  {
+    "id": "claim_009",
+    "claim": "Eating carrots improves your eyesight beyond normal",
+    "normalized": "eating carrots improves eyesight",
+    "label": "FALSE",
+    "confidence": 0.88,
+    "source": "American Academy of Ophthalmology",
+    "explanation": "Carrots contain Vitamin A which helps maintain normal vision, but eating extra carrots won't give you super eyesight. The myth originated from WWII British propaganda.",
+    "tags": [
+      "carrots",
+      "eyesight",
+      "health",
+      "myth"
+    ]
+  },
+  {
+    "id": "claim_010",
+    "claim": "Human body has 206 bones",
+    "normalized": "human body 206 bones",
+    "label": "TRUE",
+    "confidence": 0.97,
+    "source": "Gray's Anatomy, Medical textbooks",
+    "explanation": "An adult human body has 206 bones. Babies are born with about 270 bones, which fuse together as they grow.",
+    "tags": [
+      "human body",
+      "bones",
+      "anatomy",
+      "science"
+    ]
+  },
+  {
+    "id": "claim_011",
+    "claim": "Cow urine can cure cancer",
+    "normalized": "cow urine cure cancer",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "WHO, ICMR, Cancer Research UK",
+    "explanation": "There is no scientific evidence that cow urine (gomutra) can cure cancer. Patients should follow evidence-based medical treatments.",
+    "tags": [
+      "cow urine",
+      "cancer",
+      "health",
+      "misinformation"
+    ]
+  },
+  {
+    "id": "claim_012",
+    "claim": "Moon landing in 1969 was faked by NASA",
+    "normalized": "moon landing 1969 faked nasa",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "NASA, Independent verification by multiple countries, Lunar Reconnaissance Orbiter",
+    "explanation": "Apollo 11 landed on the moon on July 20, 1969. Evidence includes moon rocks, retroreflectors left on the surface, and independent tracking by other nations including the USSR.",
+    "tags": [
+      "moon landing",
+      "nasa",
+      "conspiracy",
+      "apollo"
+    ]
+  },
+  {
+    "id": "claim_012b",
+    "claim": "Apollo 11 was fake and never landed on the moon",
+    "normalized": "apollo 11 fake never landed moon",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "NASA, Lunar Reconnaissance Orbiter, independent international verification",
+    "explanation": "Apollo 11 successfully landed on the Moon on July 20, 1969. The mission is verified by moon rocks, laser retroreflectors still in use today, and tracking data from countries including the Soviet Union.",
+    "tags": [
+      "apollo",
+      "moon landing",
+      "nasa",
+      "conspiracy",
+      "fake"
+    ]
+  },
+  {
+    "id": "claim_012c",
+    "claim": "The moon landing was a hoax filmed by Stanley Kubrick",
+    "normalized": "moon landing hoax filmed stanley kubrick",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "NASA, historical records",
+    "explanation": "The moon landing was not faked. Stanley Kubrick's alleged involvement is a debunked conspiracy theory. Apollo missions are verified by independent international evidence.",
+    "tags": [
+      "moon landing",
+      "kubrick",
+      "hoax",
+      "conspiracy"
+    ]
+  },
+  {
+    "id": "claim_013",
+    "claim": "Humans only use 10 percent of their brain",
+    "normalized": "humans use 10 percent brain",
+    "label": "FALSE",
+    "confidence": 0.98,
+    "source": "Neurological Society of America, Brain imaging studies",
+    "explanation": "Brain imaging shows virtually all parts of the brain have some function. Most of the brain is active almost all the time.",
+    "tags": [
+      "brain",
+      "myth",
+      "science",
+      "neuroscience"
+    ]
+  },
+  {
+    "id": "claim_014",
+    "claim": "Lightning never strikes the same place twice",
+    "normalized": "lightning never strikes same place twice",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "NOAA, Lightning Protection Institute",
+    "explanation": "Lightning frequently strikes the same place multiple times. Tall structures like the Empire State Building are struck dozens of times per year.",
+    "tags": [
+      "lightning",
+      "myth",
+      "weather",
+      "science"
+    ]
+  },
+  {
+    "id": "claim_015",
+    "claim": "Vitamin C prevents common cold",
+    "normalized": "vitamin c prevents common cold",
+    "label": "MISLEADING",
+    "confidence": 0.82,
+    "source": "Cochrane Review, Lancet",
+    "explanation": "Regular vitamin C supplementation does not prevent colds in the general population. It may slightly reduce duration and severity in some cases.",
+    "tags": [
+      "vitamin c",
+      "cold",
+      "health",
+      "nutrition"
+    ]
+  },
+  {
+    "id": "claim_016",
+    "claim": "Vaccines contain microchips for government surveillance",
+    "normalized": "vaccines contain microchips government surveillance tracking",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "WHO, CDC, fact-checkers worldwide",
+    "explanation": "Vaccines do not contain microchips. This is a debunked conspiracy theory. mRNA vaccines contain biological instructions, not electronic components.",
+    "tags": [
+      "vaccine",
+      "microchip",
+      "conspiracy",
+      "5g"
+    ]
+  },
+  {
+    "id": "claim_017",
+    "claim": "Climate change is a hoax invented by scientists",
+    "normalized": "climate change hoax invented scientists fake",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "IPCC, NASA, NOAA, 97% scientific consensus",
+    "explanation": "Climate change is real and driven by human activity. Over 97% of climate scientists agree on this. Evidence includes rising global temperatures, melting ice caps, and sea level rise.",
+    "tags": [
+      "climate",
+      "global warming",
+      "conspiracy",
+      "science"
+    ]
+  },
+  {
+    "id": "claim_018",
+    "claim": "Drinking hot water with lemon cures diabetes",
+    "normalized": "drinking hot water lemon cures diabetes",
+    "label": "FALSE",
+    "confidence": 0.97,
+    "source": "American Diabetes Association, WHO",
+    "explanation": "No scientific evidence supports lemon water curing diabetes. Diabetes management requires medical treatment, diet control, and in some cases medication or insulin.",
+    "tags": [
+      "diabetes",
+      "lemon",
+      "health",
+      "misinformation"
+    ]
+  },
+  {
+    "id": "claim_019",
+    "claim": "Bill Gates wants to use vaccines to implant microchips",
+    "normalized": "bill gates vaccines implant microchips population control",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "Reuters, AP, WHO",
+    "explanation": "This is a debunked conspiracy theory. Bill Gates has never advocated for microchip implants. The Gates Foundation funds vaccine distribution in developing countries.",
+    "tags": [
+      "bill gates",
+      "microchip",
+      "vaccine",
+      "conspiracy"
+    ]
+  },
+  {
+    "id": "claim_020",
+    "claim": "Water boils at 100 degrees Celsius at sea level",
+    "normalized": "water boils 100 degrees celsius sea level",
+    "label": "TRUE",
+    "confidence": 1.0,
+    "source": "Basic physics, NIST",
+    "explanation": "Pure water boils at exactly 100°C (212°F) at standard atmospheric pressure (1 atm / sea level). This is a fundamental physical constant.",
+    "tags": [
+      "water",
+      "boiling",
+      "physics",
+      "science"
+    ]
+  },
+  {
+    "id": "claim_021",
+    "claim": "The sun rises in the east and sets in the west",
+    "normalized": "sun rises east sets west",
+    "label": "TRUE",
+    "confidence": 0.98,
+    "source": "Astronomy, basic geography",
+    "explanation": "Due to Earth's rotation from west to east, the sun appears to rise in the east and set in the west from any point on Earth's surface.",
+    "tags": [
+      "sun",
+      "earth",
+      "astronomy",
+      "geography"
+    ]
+  },
+  {
+    "id": "claim_022",
+    "claim": "Smoking causes lung cancer",
+    "normalized": "smoking causes lung cancer",
+    "label": "TRUE",
+    "confidence": 1.0,
+    "source": "WHO, CDC, American Cancer Society",
+    "explanation": "Smoking is the leading cause of lung cancer, responsible for about 85% of cases. Tobacco smoke contains over 70 known carcinogens.",
+    "tags": [
+      "smoking",
+      "cancer",
+      "health",
+      "tobacco"
+    ]
+  },
+  {
+    "id": "claim_023",
+    "claim": "HIV can be cured by drinking cow urine or herbal remedies",
+    "normalized": "hiv cured cow urine herbal remedies cure aids",
+    "label": "FALSE",
+    "confidence": 0.99,
+    "source": "WHO, UNAIDS, CDC",
+    "explanation": "There is no cure for HIV. Antiretroviral therapy (ART) can suppress the virus and allow people to live long healthy lives, but does not cure it. Folk remedies have no scientific evidence.",
+    "tags": [
+      "hiv",
+      "aids",
+      "cure",
+      "health",
+      "misinformation"
+    ]
+  },
+  {
+    "id": "claim_024",
+    "claim": "The coronavirus was created in a lab by China",
+    "normalized": "coronavirus created lab china bioweapon engineered",
+    "label": "MISLEADING",
+    "confidence": 0.75,
+    "source": "WHO, multiple intelligence agencies, scientific journals",
+    "explanation": "The lab leak hypothesis remains under investigation. Most scientific evidence points to natural zoonotic origin. Neither natural spillover nor lab leak has been definitively proven.",
+    "tags": [
+      "covid",
+      "china",
+      "lab leak",
+      "origin",
+      "conspiracy"
+    ]
+  },
+  {
+    "id": "claim_025",
+    "claim": "Nehru was the first Prime Minister of India",
+    "normalized": "nehru first prime minister india",
+    "label": "TRUE",
+    "confidence": 1.0,
+    "source": "Indian historical records, Constitution of India",
+    "explanation": "Jawaharlal Nehru served as independent India's first Prime Minister from August 15, 1947 until his death on May 27, 1964.",
+    "tags": [
+      "india",
+      "nehru",
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "id": "claim_026",
+    "claim": "Germany won world war two",
+    "normalized": "germany won world war two",
+    "label": "FALSE",
+    "confidence": 1.0,
+    "source": "Historical records — Allied Victory 1945",
+    "explanation": "Germany was defeated in World War II and surrendered unconditionally on May 8, 1945. The Allied forces (USA, UK, USSR, France) won the war.",
+    "tags": [
+      "history",
+      "wwii",
+      "germany",
+      "myth"
+    ]
+  },
+  {
+    "id": "claim_027",
+    "claim": "Japan was in the Allied forces during World War Two",
+    "normalized": "japan allied forces world war two",
+    "label": "FALSE",
+    "confidence": 1.0,
+    "source": "Historical records — WWII Axis Powers",
+    "explanation": "Japan was part of the Axis Powers alongside Germany and Italy, not the Allied forces. Japan surrendered to the Allies on September 2, 1945.",
+    "tags": [
+      "history",
+      "wwii",
+      "japan",
+      "axis",
+      "myth"
+    ]
+  },
+  {
+    "id": "claim_028",
+    "claim": "The Allied forces won World War Two",
+    "normalized": "allied forces won world war two",
+    "label": "TRUE",
+    "confidence": 1.0,
+    "source": "Historical records 1945",
+    "explanation": "The Allied forces (USA, UK, USSR, France and others) defeated the Axis powers. Germany surrendered May 8, 1945 and Japan surrendered September 2, 1945.",
+    "tags": [
+      "history",
+      "wwii",
+      "allied",
+      "fact"
+    ]
+  }
+]

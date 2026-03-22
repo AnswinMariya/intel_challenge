@@ -1,0 +1,46 @@
+# ============================================================
+# FaktCheckr .gitignore
+# ============================================================
+
+# Secrets — NEVER commit these
+secrets/.env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Vector DB / FAISS indexes
+*.index
+*.faiss
+data/faiss_index/
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage

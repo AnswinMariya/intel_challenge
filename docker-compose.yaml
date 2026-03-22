@@ -1,0 +1,192 @@
+version: "3.9"
+
+# ============================================================
+# FaktCheckr – Docker Compose
+# Run everything:  docker-compose up --build
+# ============================================================
+
+services:
+
+  # ── Redis (optional caching & deduplication) ────────────
+  redis:
+    image: redis:7-alpine
+    container_name: faktcheckr-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - faktcheckr-net
+
+  # ── Claim Service ───────────────────────────────────────
+  claim-service:
+    build:
+      context: ./services/claim_service
+      dockerfile: Dockerfile
+    container_name: faktcheckr-claim
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./secrets/.env
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - faktcheckr-net
+
+  # ── Retrieval Service ────────────────────────────────────
+  retrieval-service:
+    build:
+      context: ./services/retrieval_service
+      dockerfile: Dockerfile
+    container_name: faktcheckr-retrieval
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./secrets/.env
+    volumes:
+      - ./data:/data:ro   # Mount sample claims dataset
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - faktcheckr-net
+
+  # ── Verification Service ─────────────────────────────────
+  verification-service:
+    build:
+      context: ./services/verification_service
+      dockerfile: Dockerfile
+    container_name: faktcheckr-verification
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+    env_file:
+      - ./secrets/.env          # includes GROQ_API_KEY for Groq/Llama fallback
+    environment:
+      - CLAIM_SERVICE_URL=http://claim-service:8001
+      - RETRIEVAL_SERVICE_URL=http://retrieval-service:8002
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8004
+    depends_on:
+      claim-service:
+        condition: service_healthy
+      retrieval-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - faktcheckr-net
+
+  # ── Notification Service ─────────────────────────────────
+  notification-service:
+    build:
+      context: ./services/notification_service
+      dockerfile: Dockerfile
+    container_name: faktcheckr-notification
+    restart: unless-stopped
+    ports:
+      - "8004:8004"
+    env_file:
+      - ./secrets/.env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - faktcheckr-net
+
+  # ── API Gateway ──────────────────────────────────────────
+  api-gateway:
+    build:
+      context: ./services/api_gateway
+      dockerfile: Dockerfile
+    container_name: faktcheckr-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./secrets/.env
+    environment:
+      - CLAIM_SERVICE_URL=http://claim-service:8001
+      - RETRIEVAL_SERVICE_URL=http://retrieval-service:8002
+      - VERIFICATION_SERVICE_URL=http://verification-service:8003
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8004
+    depends_on:
+      verification-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - faktcheckr-net
+
+# ── Networks ─────────────────────────────────────────────
+networks:
+  faktcheckr-net:
+    driver: bridge
+
+# ── Volumes ──────────────────────────────────────────────
+volumes:
+  redis-data:
+  n8n-data:
+
+# ──────────────────────────────────────────────────────────
+# OPTIONAL: n8n workflow automation
+# Uncomment the block below to enable n8n.
+# Then import n8n/faktcheckr_workflow.json via the n8n UI.
+# Access n8n at: http://localhost:5678
+# ──────────────────────────────────────────────────────────
+#
+#  n8n:
+#    image: n8nio/n8n:latest
+#    container_name: faktcheckr-n8n
+#    restart: unless-stopped
+#    ports:
+#      - "5678:5678"
+#    env_file:
+#      - ./secrets/.env
+#    environment:
+#      - N8N_BASIC_AUTH_ACTIVE=true
+#      - N8N_BASIC_AUTH_USER=admin
+#      - N8N_BASIC_AUTH_PASSWORD=changeme
+#      - N8N_HOST=localhost
+#      - N8N_PORT=5678
+#      - N8N_PROTOCOL=http
+#      - WEBHOOK_URL=http://localhost:5678/
+#    volumes:
+#      - n8n-data:/home/node/.n8n
+#      - ./n8n:/workflows:ro
+#    depends_on:
+#      api-gateway:
+#        condition: service_healthy
+#    networks:
+#      - faktcheckr-net
