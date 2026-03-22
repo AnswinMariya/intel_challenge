@@ -11,9 +11,12 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import httpx
 import os
+import os as _os
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s – %(message)s")
 logger = logging.getLogger("api-gateway")
@@ -38,6 +41,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+if _os.path.exists("/frontend"):
+    app.mount("/static", StaticFiles(directory="/frontend"), name="static")
+
+@app.get("/ui", include_in_schema=False)
+def frontend():
+    return FileResponse("/frontend/index.html")
 
 VERIFICATION_SERVICE_URL = os.getenv("VERIFICATION_SERVICE_URL", "http://verification-service:8003")
 CLAIM_SERVICE_URL = os.getenv("CLAIM_SERVICE_URL", "http://claim-service:8001")

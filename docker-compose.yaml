@@ -135,6 +135,8 @@ services:
       - RETRIEVAL_SERVICE_URL=http://retrieval-service:8002
       - VERIFICATION_SERVICE_URL=http://verification-service:8003
       - NOTIFICATION_SERVICE_URL=http://notification-service:8004
+    volumes:
+      - ./frontend:/frontend:ro
     depends_on:
       verification-service:
         condition: service_healthy
