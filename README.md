@@ -342,7 +342,3 @@ No rebuild is required.
 | Language | Python 3.11 |
 
 ---
-
-## License
-
-MIT License. See LICENSE file for details.
